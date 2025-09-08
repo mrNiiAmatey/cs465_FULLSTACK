@@ -17,7 +17,7 @@ export class JwtInterceptor implements HttpInterceptor {
       var isAuthAPI: boolean;
 
       console.log('Interceptor::URL' + request.url);
-      if (request.url.startsWith('login') || request.url.startsWith('register')) 
+      if (request.url.endsWith('login') || request.url.endsWith('register')) 
             {
               isAuthAPI = true;
             }

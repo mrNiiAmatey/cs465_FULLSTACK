@@ -6,7 +6,7 @@ const router = express.Router();    // Router logic
 function authenticateJWT(req, res, next) {
     console.log('In Middleware');
 
-    const authHeader = req.header['authorization'];
+    const authHeader = req.header.authorization;
     console.log('Auth Header: ' + authHeader);
 
     if(authHeader == null) 
@@ -41,9 +41,10 @@ function authenticateJWT(req, res, next) {
         }
 
         req.auth = verified; //Set the auth parameter to the decoded
+        next(); //We need to continue or this will hang forever
 
     });
-    next(); //We need to continue or this will hang forever
+    
 }
 
 

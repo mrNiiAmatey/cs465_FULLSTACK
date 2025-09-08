@@ -7,6 +7,7 @@ import { Trip } from '../models/trip';
 
 @Component({
   selector: 'app-edit-trip',
+  standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './edit-trip.component.html',
   styleUrl: './edit-trip.component.css'
@@ -35,7 +36,7 @@ export class EditTripComponent implements OnInit {
     }
 
   console.log('EditTripComponent::ngOnInit');
-  console.log('tripCode: + tripCode');
+  console.log('tripCode:' + tripCode);
 
   this.editForm = this.formBuilder.group({
       _id: [],
